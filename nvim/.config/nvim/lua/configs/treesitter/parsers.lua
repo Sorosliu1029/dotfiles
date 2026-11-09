@@ -16,7 +16,6 @@ return {
   "yaml",
   "typescript",
   "bash",
-  "haskell",
   "go",
   "latex",
   "rust",

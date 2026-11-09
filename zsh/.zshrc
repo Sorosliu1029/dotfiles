@@ -133,9 +133,6 @@ elif [[ $machine == "Pace" ]]; then
 fi
 # conda end
 
-# GHCup, main installer for the general purpose language Haskell
-[[ -f "$HOME/.ghcup/env" ]] && source "$HOME/.ghcup/env" # ghcup-env
-# GHCup end
 
 # DOOM emacs
 if [[ $machine == "Mac" ]] && [[ ":$PATH:" != *":$HOME/.emacs.d/bin:"* ]]; then
