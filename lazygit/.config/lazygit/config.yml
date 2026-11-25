@@ -12,3 +12,12 @@ git:
   diffRenderers:
     - colorArg: always
       command: delta --dark --paging=never --line-numbers --hyperlinks --hyperlinks-file-link-format="lazygit-edit://{path}:{line}"
+# Unlock git worktree
+# ref: https://github.com/jesseduffield/lazygit/issues/4125#issuecomment-3384540205 with Gemini
+customCommands:
+    - key: 'U'
+      context: 'worktrees'
+      description: 'Unlock selected worktree'
+      command: 'git worktree unlock {{ .SelectedWorktree.Path | quote }}'
+      loadingText: 'Unlocking worktree...'
+      output: log
