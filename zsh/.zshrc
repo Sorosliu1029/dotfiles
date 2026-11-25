@@ -1,7 +1,6 @@
 # Figure out which machine
 unameOut="$(uname -a)"
 case "${unameOut}" in
-  *pace.gatech.edu*) machine=Pace;;
   Linux*)     machine=Linux;;
   Darwin*)    machine=Mac;;
   *)          echo "Unknown Machine:${unameOut}"; exit 0;;
@@ -13,8 +12,6 @@ if [[ -z "${HOMEBREW_PREFIX:-}" ]]; then
       eval "$(/home/linuxbrew/.linuxbrew/bin/brew shellenv)"
   elif [[ $machine == "Mac" ]]; then
       eval "$(/opt/homebrew/bin/brew shellenv)"
-  elif [[ $machine == "Pace" ]]; then
-      eval "$(~/.homebrew/bin/brew shellenv)"
   fi
 fi
 export HOMEBREW_NO_ENV_HINTS=true
@@ -132,29 +129,6 @@ elif [[ $machine == "Pace" ]]; then
   module load anaconda3
 fi
 # conda end
-
-
-# DOOM emacs
-if [[ $machine == "Mac" ]] && [[ ":$PATH:" != *":$HOME/.emacs.d/bin:"* ]]; then
-  export PATH="$HOME/.emacs.d/bin:$PATH"
-  alias emacs="emacsclient --alternate-editor=\"\" -t"
-fi
-# DOOM emacs end
-
-# Cuda
-if [[ $machine == "Linux" ]]; then
-    export PATH="/usr/local/cuda/bin:$PATH"
-fi
-# Cuda end
-
-# settings for PACE machine in GT
-if [[ $machine == "Pace" ]]; then
-  export PERL5LIB=$HOMEBREW_PREFIX/lib/perl5/
-  export PATH="$HOME/.nvim/bin:$HOME/.local/bin:$PATH"
-  export SHELL="/bin/zsh"
-  # load cuda and set gcc version
-  module load cuda gcc/12.3.0
-fi
 
 if [[ $machine == "Mac" ]] && [[ ":$PATH:" != *":$HOME/.local/bin:"* ]]; then
   export PATH="$HOME/.local/bin:$PATH"
